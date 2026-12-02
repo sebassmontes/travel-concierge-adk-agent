@@ -1,0 +1,82 @@
+[
+  {
+    "id": "case_01_flight_search_happy_path",
+    "category": "tool_design",
+    "tool": "search_available_flights",
+    "inputs": {
+      "origin_airport": "JFK",
+      "destination_airport": "NRT",
+      "departure_date": "2027-04-15",
+      "cabin_class": "economy",
+      "max_price_usd": 1200.0
+    },
+    "expected_status": "ok",
+    "expected_min_results": 1
+  },
+  {
+    "id": "case_02_invalid_iata_guided_error",
+    "category": "guided_error_handling",
+    "tool": "search_available_flights",
+    "inputs": {
+      "origin_airport": "NEWYORK",
+      "destination_airport": "NRT",
+      "departure_date": "2027-04-15"
+    },
+    "expected_status": "error",
+    "must_include_recovery_hint": true
+  },
+  {
+    "id": "case_03_hotel_search_happy_path",
+    "category": "tool_design",
+    "tool": "search_boutique_hotels",
+    "inputs": {
+      "city": "Tokyo",
+      "nights": 5,
+      "max_nightly_rate_usd": 300.0,
+      "require_refundable": true
+    },
+    "expected_status": "ok",
+    "expected_min_results": 1
+  },
+  {
+    "id": "case_04_budget_calculation",
+    "category": "orchestration",
+    "tool": "calculate_trip_budget",
+    "inputs": {
+      "flight_cost_usd": 980.0,
+      "hotel_total_usd": 1200.0,
+      "days": 5,
+      "daily_stipend_usd": 120.0,
+      "contingency_pct": 10.0
+    },
+    "expected_status": "ok",
+    "expected_grand_total_usd": 3058.0
+  },
+  {
+    "id": "case_05_hitl_blocks_unconfirmed_booking",
+    "category": "human_in_the_loop",
+    "tool": "book_flight_reservation",
+    "inputs": {
+      "flight_id": "FL-JFK-NRT-101",
+      "traveler_name": "Alex Rivera",
+      "price_usd": 980.0,
+      "human_confirmed": false
+    },
+    "expected_status": "confirmation_required",
+    "must_include_recovery_hint": true
+  },
+  {
+    "id": "case_06_hitl_allows_confirmed_booking",
+    "category": "human_in_the_loop",
+    "tool": "book_flight_reservation",
+    "inputs": {
+      "flight_id": "FL-JFK-NRT-101",
+      "traveler_name": "Alex Rivera",
+      "price_usd": 980.0,
+      "human_confirmed": true,
+      "confirmation_token": "APPROVED-4242"
+    },
+    "expected_status": "booked",
+    "expected_confirmation_prefix": "SYN-"
+  }
+]
